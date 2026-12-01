@@ -3,8 +3,8 @@
 
 Fruit::Fruit(const char* name, const CVector2D& pos, int order) : Base(eType_Item) {
 	m_img = COPY_RESOURCE(name, CImage);
-	m_img.SetSize(64, 64); // 表示サイズ 
-	m_img.SetCenter(32, 32); // 中心点 
+	m_img.SetSize(76, 76); // 表示サイズ 
+	m_img.SetCenter(38, 38); // 中心点 
 	m_rect = CRect(-32, -32, 32, 32);
 
 	m_rope_img = COPY_RESOURCE("Rope", CImage);
@@ -53,6 +53,7 @@ void Fruit::Draw()
 	}
 	m_img.SetPos(GetScreenPos(m_pos));
 	m_img.Draw();
+	DrawRect();
 	m_img.SetPos(m_pos);
 	m_img.Draw();
 }

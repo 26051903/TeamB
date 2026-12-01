@@ -26,6 +26,15 @@
     <ClInclude Include="Game\UI.h">
       <Filter>Game</Filter>
     </ClInclude>
+    <ClInclude Include="Game\Spike.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\flyFloor.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Wall.h">
+      <Filter>Game</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
@@ -51,6 +60,15 @@
       <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="Game\UI.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Spike.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\flyFloor.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Wall.cpp">
       <Filter>Game</Filter>
     </ClCompile>
   </ItemGroup>

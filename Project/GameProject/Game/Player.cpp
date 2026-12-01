@@ -2,7 +2,7 @@
 #include "Fruit.h"
 #include "GameDate.h"
 
-Player::Player(const CVector2D& pos) :Base(eType_Player) {
+Player::Player(const CVector2D pos, bool flip, int id) : Base(eType_Player) {
 	m_img = COPY_RESOURCE("Player", CImage);	//画像リソースを複製
 	m_img.SetSize(128, 128);					//表示サイズ
 	m_img.SetCenter(64, 128);					//足元を基準点に設定

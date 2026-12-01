@@ -38,7 +38,7 @@ void Init(void)
 	CFPS::Init();
 	//ボタンの設定
 	CInput::Init();
-	CInput::SetButton(0, CInput::eButton1, 'Z');
+	CInput::SetButton(0, CInput::eButton1, 'R');
 	CInput::SetButton(0, CInput::eButton2, 'X');
 	CInput::SetButton(0, CInput::eButton3, 'C');
 	CInput::SetButton(0, CInput::eButton4, 'V');
@@ -89,7 +89,9 @@ void Init(void)
 	//ゲーム起動時に一度だけ呼ばれる
 	//-----------------------------------------------------
 	ADD_RESOURCE("ground", CImage::CreateImage("Image/ground/ground.png"));
+	ADD_RESOURCE("ground2", CImage::CreateImage("Image/ground/ground2.png"));
 	ADD_RESOURCE("BackGround", CImage::CreateImage("Image/Field/BackGround.png"));
+	ADD_RESOURCE("BackGround2", CImage::CreateImage("Image/Field/BackGround2.png"));
 	ADD_RESOURCE("fruit", CImage::CreateImage("Image/fruit/fruit.png"));
 	ADD_RESOURCE("orenge", CImage::CreateImage("Image/fruit/orenge.png"));
 	ADD_RESOURCE("clear", CImage::CreateImage("Image/StageClear/clear.png"));
@@ -97,6 +99,9 @@ void Init(void)
 	ADD_RESOURCE("Player", CImage::CreateImage("Image/Player/Player.png"));
 	ADD_RESOURCE("Score", CImage::CreateImage("Image/StageClear/Score.png"));
 	ADD_RESOURCE("Title", CImage::CreateImage("Image/Title/Title.png"));
+	ADD_RESOURCE("spike", CImage::CreateImage("Image/Spike/spike.png"));
+	ADD_RESOURCE("floor", CImage::CreateImage("Image/flyFloor/floor.png"));
+	ADD_RESOURCE("wall", CImage::CreateImage("Image/Wall/wall.png"));
 	ADD_RESOURCE("ScoreFont", CFont::CreateInstance("ScoreFont", "C:\\\\Windows\\\\Fonts\\\\msgothic.ttc", 96));
 	new Title();
 

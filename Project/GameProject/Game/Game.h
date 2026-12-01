@@ -2,7 +2,10 @@
 #include "Base/Base.h"
 
 class Game : public Base {
+	int m_cnt;
+	int m_stageNo;
 public:
-	Game();
-	void Update() override;
+	Game(int stage_no = 1);
+	void Update();
+	void Draw();
 };

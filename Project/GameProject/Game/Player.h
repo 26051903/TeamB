@@ -10,7 +10,7 @@ private:
 
 
 public:
-	Player(const CVector2D& pos);
+	Player(const CVector2D pos, bool flip, int id);
 	void Update() override;
 	void Draw() override;
 	void Collision(Base* b)override;	//“–‚½‚è”»’è

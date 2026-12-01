@@ -7,8 +7,8 @@ Field::Field(int stage_no) : Base(eType_Field) {
         m_ground_y = 920;
     }
     else if (stage_no == 2) {
-        m_img = CPOY_RESOURCE("BackGaroud2"CImage);
-        m_foreground = COPY_RESOUCE("ground2", CImage);
+        m_img = COPY_RESOURCE("BackGround2", CImage);
+        m_foreground = COPY_RESOURCE("ground2", CImage);
         m_ground_y = 920.0f;
     }
     m_img.SetSize(1920, 1080);

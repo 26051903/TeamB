@@ -11,6 +11,7 @@ UI::UI() : Base(eType_UI) {
 	m_img_fruit = COPY_RESOURCE("fruit", CImage);
 	m_img_fruit.SetSize(96, 96);
 
+
 	m_img_clear = COPY_RESOURCE("clear", CImage);
 	m_img_clear.SetSize(1000, 650);
 	m_img_Score = COPY_RESOURCE("Score", CImage);
@@ -36,6 +37,7 @@ void UI::Draw() {
 	}
 	m_img_fruit.SetPos(start_x, 2.0f);
 	m_img_fruit.Draw();
+
 
 	if (GameDate::s_got_orenge) {
 		m_img_orenge.SetColor(1.0f, 1.0f, 1.0f, 1.0f);
@@ -95,7 +97,25 @@ void UI::Draw() {
 			(mouse_pos.y >= btn_retry_top && mouse_pos.y <= btn_retry_bottom);
 		if (is_retry_clicked) {
 			Base::KillAll();
-			new Game();
+			new Game(GameDate::s_current_stage);
+		}
+		if (GameDate::s_current_stage == 1) {
+			float btn_next_left = center_x + 520.0f;
+			float btn_next_right = center_x + 820.0f;
+			float btn_next_top = center_y + 490.0f;
+			float btn_next_bottom = center_y + 600.0f;
+
+			Utility::DrawQuad(
+				CVector2D(btn_next_left, btn_next_top),
+				CVector2D(btn_next_right - btn_next_left, btn_next_bottom - btn_next_top),
+				CVector4D(0, 1, 0, 0.5f));
+
+			bool is_next_clicked = PUSH(CInput::eMouseL) && (mouse_pos.x >= btn_next_left && mouse_pos.x <= btn_next_right) &&
+				(mouse_pos.y >= btn_next_top && mouse_pos.y <= btn_next_bottom);
+			if (is_next_clicked) {
+				Base::KillAll();
+				new Game(2);
+			}
 		}
 	}
 }
