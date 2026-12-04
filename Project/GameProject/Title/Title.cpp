@@ -1,5 +1,6 @@
 #include "Title.h" 
 #include "Game/Game.h"
+#include "Game/GameDate.h"
 
 Title::Title() : Base(eType_Scene) {
 	m_img = COPY_RESOURCE("Title", CImage);
@@ -21,6 +22,8 @@ void Title::Update() {
 		CVector2D mouse_pos((float)pt.x, (float)pt.y);
 
 		if (CCollision::CollisionRectPoint(m_start_rect, mouse_pos)) {
+			GameDate::s_stage_start_score = 0;
+			GameDate::s_score = 0;
 			Base::KillAll();
 			new Game();
 		}

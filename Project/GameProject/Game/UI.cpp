@@ -113,6 +113,7 @@ void UI::Draw() {
 			bool is_next_clicked = PUSH(CInput::eMouseL) && (mouse_pos.x >= btn_next_left && mouse_pos.x <= btn_next_right) &&
 				(mouse_pos.y >= btn_next_top && mouse_pos.y <= btn_next_bottom);
 			if (is_next_clicked) {
+				GameDate::s_stage_start_score = GameDate::s_score;
 				Base::KillAll();
 				new Game(2);
 			}

@@ -13,14 +13,17 @@ Fruit::Fruit(const char* name, const CVector2D& pos, int order) : Base(eType_Ite
 	m_order = order;
 	m_is_falling = false;
 	m_is_ground = false;
+	m_ground_order = 0;
 }
 
 
 void Fruit::Update() {
 	if (m_is_falling) {
 		m_vec.y += GRAVITY;
-		m_pos += m_vec;
-		m_vec.x *= 0.95f;
+		if (m_vec.y > 12.0f) {
+			m_vec.y = 12.0f;
+		}
+		m_vec.x *= 0.98f;
 		if (abs(m_vec.x) < 0.01f) {
 			m_vec.x = 0.0f;
 		}
@@ -70,7 +73,12 @@ void Fruit::Collision(Base* b) {
 			if (m_pos.y + 32 > f->GetGroundY()) {
 				m_pos.y = f->GetGroundY()- 32;
 				m_vec.y = 0;
-				m_is_ground = true;
+				if (!m_is_ground) {
+					m_is_ground = true;
+					static int s_landing_counter = 0;
+					s_landing_counter++;
+					m_ground_order = s_landing_counter;
+				}
 			}
 		}
 	}

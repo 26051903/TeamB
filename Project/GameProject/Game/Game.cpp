@@ -13,8 +13,7 @@ Game::Game(int stage_no) :Base(eType_Scene) {
 	m_cnt = 0;
 	m_stageNo = stage_no;
 	GameDate::s_current_stage = stage_no;
-
-	GameDate::s_score = 0;
+	GameDate::s_score = GameDate::s_stage_start_score;
 	GameDate::s_got_orenge = false;
 	GameDate::s_got_fruit = false;
 	new Field(m_stageNo);

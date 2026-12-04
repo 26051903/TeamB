@@ -16,12 +16,15 @@ void Player::Update() {
 	const float move_speed = 4.0f;				//移動速度
 
 	Fruit* target = nullptr;
+	float earliest_order = 999999.0f;
 	//地面に落ちているフルーツならどれでも歩いて食べる	
 	for (Base* b : Base::FindObjects(eType_Item)) {
 		if (Fruit* f = dynamic_cast<Fruit*>(b)) {
-			if (f->IsGround()) {
+			if(f->IsGround()){
+			if (f->GetGroundOrder() < earliest_order) {
+				earliest_order = f->GetGroundOrder();
 				target = f;
-				break;
+				}
 			}
 		}
 	}
