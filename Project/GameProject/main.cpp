@@ -102,6 +102,7 @@ void Init(void)
 	ADD_RESOURCE("spike", CImage::CreateImage("Image/Spike/spike.png"));
 	ADD_RESOURCE("floor", CImage::CreateImage("Image/flyFloor/floor.png"));
 	ADD_RESOURCE("wall", CImage::CreateImage("Image/Wall/wall.png"));
+	ADD_RESOURCE("trampoline", CImage::CreateImage("Image/Trampoline/trampoline.png"));
 	ADD_RESOURCE("ScoreFont", CFont::CreateInstance("ScoreFont", "C:\\\\Windows\\\\Fonts\\\\msgothic.ttc", 96));
 	new Title();
 

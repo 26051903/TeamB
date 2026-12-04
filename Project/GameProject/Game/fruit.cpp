@@ -20,6 +20,11 @@ void Fruit::Update() {
 	if (m_is_falling) {
 		m_vec.y += GRAVITY;
 		m_pos += m_vec;
+		m_vec.x *= 0.95f;
+		if (abs(m_vec.x) < 0.01f) {
+			m_vec.x = 0.0f;
+		}
+		m_pos += m_vec;
 	}
 	else {
 		if (PUSH(CInput::eMouseL)) {
@@ -53,7 +58,7 @@ void Fruit::Draw()
 	}
 	m_img.SetPos(GetScreenPos(m_pos));
 	m_img.Draw();
-	DrawRect();
+	//DrawRect();
 	m_img.SetPos(m_pos);
 	m_img.Draw();
 }

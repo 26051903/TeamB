@@ -34,7 +34,7 @@ void flyFloor::Collision(Base* b) {
 
 			f->m_pos.y = floor_top - f->m_rect.m_bottom;
 			f->m_vec.y = 0;
-
+			f->m_vec.x *= 0.1f;
 			float move_x = m_pos.x - m_pos_old.x;
 			f->m_pos.x += move_x;
 		}

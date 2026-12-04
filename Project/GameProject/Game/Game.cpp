@@ -7,6 +7,7 @@
 #include "Spike.h"
 #include "flyFloor.h"
 #include "Wall.h"
+#include "Trampoline.h"
 
 Game::Game(int stage_no) :Base(eType_Scene) {
 	m_cnt = 0;
@@ -24,11 +25,13 @@ Game::Game(int stage_no) :Base(eType_Scene) {
 	}
 	else if (m_stageNo == 2) {
 		new Player(CVector2D(300, 920), true, 0);
-		new Fruit("fruit", CVector2D(800, 500), 1);
-		new Fruit("orenge", CVector2D(1200, 400), 2);
-		new Wall(CVector2D(400, 500), CVector2D(120, 360));
+		new Fruit("fruit", CVector2D(500, 200), 1);
+		new Fruit("orenge", CVector2D(1500, 400), 2);
+		new Trampoline(CVector2D(1500, 600), CVector2D(120, 40),CVector2D(-6.0f, -9.0f));
+		new Wall(CVector2D(280, 420), CVector2D(120, 360));
 		new flyFloor(CVector2D(500, 600), 600.0f, 3.0f);
-		new Spike(CVector2D(800, 900));
+		new Spike(CVector2D(500, 700));
+		new Spike(CVector2D(1500, 800));
 	}
 		new UI();
 }
