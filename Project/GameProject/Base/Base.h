@@ -13,6 +13,7 @@ enum {
     eType_UI,
     eType_Scene,
     eType_Item,
+    eType_Bridge,
 };
 
 //d—Í‰Á‘¬“x

@@ -99,7 +99,7 @@ void UI::Draw() {
 			Base::KillAll();
 			new Game(GameDate::s_current_stage);
 		}
-		if (GameDate::s_current_stage == 1) {
+		if (GameDate::s_current_stage < 3) {
 			float btn_next_left = center_x + 520.0f;
 			float btn_next_right = center_x + 820.0f;
 			float btn_next_top = center_y + 490.0f;
@@ -115,7 +115,7 @@ void UI::Draw() {
 			if (is_next_clicked) {
 				GameDate::s_stage_start_score = GameDate::s_score;
 				Base::KillAll();
-				new Game(2);
+				new Game(GameDate::s_current_stage + 1);
 			}
 		}
 	}

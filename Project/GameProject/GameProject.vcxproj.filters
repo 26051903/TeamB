@@ -38,6 +38,9 @@
     <ClInclude Include="Game\Trampoline.h">
       <Filter>Game</Filter>
     </ClInclude>
+    <ClInclude Include="Game\Bridge.h">
+      <Filter>Game</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
@@ -75,6 +78,9 @@
       <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="Game\Trampoline.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\Bridge.cpp">
       <Filter>Game</Filter>
     </ClCompile>
   </ItemGroup>

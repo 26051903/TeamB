@@ -70,7 +70,7 @@ void Fruit::Collision(Base* b) {
 	// ’n–ÊiFieldj‚ÆÚG‚µ‚½ê‡ 
 	if (b->GetType() == eType_Field) {
 		if (Field* f = dynamic_cast<Field*>(b)) {
-			if (m_pos.y + 32 > f->GetGroundY()) {
+			if (f->HasGround(m_pos.x) && m_pos.y + 32 > f->GetGroundY()) {
 				m_pos.y = f->GetGroundY()- 32;
 				m_vec.y = 0;
 				if (!m_is_ground) {

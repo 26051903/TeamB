@@ -90,8 +90,11 @@ void Init(void)
 	//-----------------------------------------------------
 	ADD_RESOURCE("ground", CImage::CreateImage("Image/ground/ground.png"));
 	ADD_RESOURCE("ground2", CImage::CreateImage("Image/ground/ground2.png"));
+	ADD_RESOURCE("groundL3", CImage::CreateImage("Image/ground/groundL3.png"));
+	ADD_RESOURCE("groundR3", CImage::CreateImage("Image/ground/groundR3.png"));
 	ADD_RESOURCE("BackGround", CImage::CreateImage("Image/Field/BackGround.png"));
 	ADD_RESOURCE("BackGround2", CImage::CreateImage("Image/Field/BackGround2.png"));
+	ADD_RESOURCE("BackGround3", CImage::CreateImage("Image/Field/BackGround3.png"));
 	ADD_RESOURCE("fruit", CImage::CreateImage("Image/fruit/fruit.png"));
 	ADD_RESOURCE("orenge", CImage::CreateImage("Image/fruit/orenge.png"));
 	ADD_RESOURCE("clear", CImage::CreateImage("Image/StageClear/clear.png"));
@@ -103,6 +106,7 @@ void Init(void)
 	ADD_RESOURCE("floor", CImage::CreateImage("Image/flyFloor/floor.png"));
 	ADD_RESOURCE("wall", CImage::CreateImage("Image/Wall/wall.png"));
 	ADD_RESOURCE("trampoline", CImage::CreateImage("Image/Trampoline/trampoline.png"));
+	ADD_RESOURCE("bridge", CImage::CreateImage("Image/bridge/bridge.png"));
 	ADD_RESOURCE("ScoreFont", CFont::CreateInstance("ScoreFont", "C:\\\\Windows\\\\Fonts\\\\msgothic.ttc", 96));
 	new Title();
 

@@ -1,6 +1,7 @@
 #include "Player.h"
 #include "Fruit.h"
 #include "GameDate.h"
+#include "Field.h"
 
 Player::Player(const CVector2D pos, bool flip, int id) : Base(eType_Player) {
 	m_img = COPY_RESOURCE("Player", CImage);	//画像リソースを複製
@@ -8,20 +9,29 @@ Player::Player(const CVector2D pos, bool flip, int id) : Base(eType_Player) {
 	m_img.SetCenter(64, 128);					//足元を基準点に設定
 	m_rect = CRect(-64, -128, 64, 0);
 	m_pos = pos;								//出現座標を設定
+	m_vec = CVector2D(0, 0);
 	m_flip = false;
 	m_last_fruit = 0;
 }
 
 void Player::Update() {
 	const float move_speed = 4.0f;				//移動速度
-
+	m_vec.y += GRAVITY;
+	if (m_vec.y > 12.0f) {
+		m_vec.y = 12.0f;
+	}
+	m_pos.y += m_vec.y;
+	if (m_vec.y > SCREEN_HEIGHT + 128.0f) {
+		SetKill();
+		return;
+	}
 	Fruit* target = nullptr;
 	float earliest_order = 999999.0f;
 	//地面に落ちているフルーツならどれでも歩いて食べる	
 	for (Base* b : Base::FindObjects(eType_Item)) {
 		if (Fruit* f = dynamic_cast<Fruit*>(b)) {
 			if(f->IsGround()){
-			if (f->GetGroundOrder() < earliest_order) {
+				if (f->GetGroundOrder() < earliest_order) {
 				earliest_order = f->GetGroundOrder();
 				target = f;
 				}
@@ -48,6 +58,15 @@ void Player::Draw() {
 
 void Player::Collision(Base* b) {
 	switch (b->GetType()) {
+	case eType_Field:
+		if (Field* f = dynamic_cast<Field*>(b)){
+			if (f->HasGround(m_pos.x) && m_pos.y > f->GetGroundY() && m_pos.y < f->GetGroundY() + 32.0f) {
+				m_pos.y = f->GetGroundY();
+				m_vec.y = 0;
+		}
+	}
+		break;
+
 	case eType_Item:
 		if(Fruit* f = dynamic_cast<Fruit*>(b)) {
 			if (f->IsGround() && Base::CollisionRect(this, b)) {
