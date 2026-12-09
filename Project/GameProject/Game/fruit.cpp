@@ -3,8 +3,8 @@
 
 Fruit::Fruit(const char* name, const CVector2D& pos, int order) : Base(eType_Item) {
 	m_img = COPY_RESOURCE(name, CImage);
-	m_img.SetSize(76, 76); // 表示サイズ 
-	m_img.SetCenter(38, 38); // 中心点 
+	m_img.SetSize(100, 100); // 表示サイズ 
+	m_img.SetCenter(50, 50); // 中心点 
 	m_rect = CRect(-32, -32, 32, 32);
 
 	m_rope_img = COPY_RESOURCE("Rope", CImage);
@@ -15,7 +15,6 @@ Fruit::Fruit(const char* name, const CVector2D& pos, int order) : Base(eType_Ite
 	m_is_ground = false;
 	m_ground_order = 0;
 }
-
 
 void Fruit::Update() {
 	if (m_is_falling) {

@@ -3,8 +3,8 @@
 
 Bridge::Bridge(const CVector2D& pos) : Base(eType_Bridge) {
 	m_img = COPY_RESOURCE("bridge", CImage);
-	m_img.SetSize(410,32 ); // 幅32、長さ410（隙間400より少し長め） 
-	m_img.SetCenter(410, 16); // ★下端（根元）を回転の軸にする！
+	m_img.SetSize(450,64 ); // 幅32、長さ410（隙間400より少し長め） 
+	m_img.SetCenter(450, 32); // ★下端（根元）を回転の軸にする！
 
 	m_rope_img = COPY_RESOURCE("Rope", CImage);
 	m_rope_img.SetCenter(0, 0);
@@ -24,7 +24,7 @@ void Bridge::Update() {
 			CVector2D mouse_pos((float)pt.x, (float)pt.y);
 			// 橋の上端（pos.y - 410）から上200pxの紐をクリックしたか判定
 			float rope_length = 200.0f;
-			float bridge_top_y = m_pos.y - 410.0f;
+			float bridge_top_y = m_pos.y - 450.0f;
 			float rope_top_y = bridge_top_y - rope_length;
 
 			if (mouse_pos.x >= m_pos.x - 25 && mouse_pos.x <= m_pos.x + 25 &&
@@ -34,9 +34,9 @@ void Bridge::Update() {
 		}
 	}
 	else if (!m_is_landed) {
-		m_angle += 3.0f;
-		if (m_angle >= 90.0f) {
-			m_angle = 90.0f;
+		m_angle += 0.5f;
+		if (m_angle >= 0.0f) {
+			m_angle = 0.0f;
 			m_is_landed = true;
 			if (Field* f = dynamic_cast<Field*>(Base::FindObject(eType_Field))) {
 				f->SetBridge(true);

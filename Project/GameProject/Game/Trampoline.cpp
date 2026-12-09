@@ -18,7 +18,6 @@ void Trampoline::Update() {
 void Trampoline::Draw() {
 	m_img.SetPos(GetScreenPos(m_pos) - m_size * 0.5f);
 	m_img.Draw();
-	DrawRect();
 }
 
 void Trampoline::Collision(Base* b) {
